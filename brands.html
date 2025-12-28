@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brands | KCS International</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- GSAP for High-End Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        black: '#000000',
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'sans-serif'],
+                        heading: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gsap-fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+    </style>
+</head>
+
+<body class="bg-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm py-4 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <img src="logo.png" alt="KCS International" class="h-14 w-auto object-contain">
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="nav-link text-gray-600 hover:text-gold transition-colors">Home</a>
+                <a href="about.html" class="nav-link text-gray-600 hover:text-gold transition-colors">About</a>
+                <a href="brands.html" class="nav-link text-gold">Brands</a>
+                <a href="services.html" class="nav-link text-gray-600 hover:text-gold transition-colors">Services</a>
+                <a href="portfolio.html" class="nav-link text-gray-600 hover:text-brand-red transition-colors gsap-nav-item">Portfolio</a>
+                <a href="gallery.html" class="nav-link text-gray-600 hover:text-gold transition-colors">Gallery</a>
+                <a href="contact.html" class="nav-link text-gray-600 hover:text-gold transition-colors">Contact</a>
+            </div>
+
+            <button class="md:hidden text-black focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[60vh] flex items-center justify-center text-center text-white overflow-hidden bg-black">
+        <div class="absolute inset-0 opacity-60">
+            <img src="https://static.wixstatic.com/media/11062b_a1249d14a20546c986dfbaa31909c015f000.jpg/v1/fill/w_980,h_794,al_c,q_85,usm_0.33_1.00_0.00,enc_avif,quality_auto/11062b_a1249d14a20546c986dfbaa31909c015f000.jpg"
+                class="w-full h-full object-cover" alt="KCS Brands">
+        </div>
+        <div class="relative z-10 px-6 max-w-4xl mx-auto mt-16">
+            <span class="block text-gold font-heading text-xl uppercase tracking-widest mb-4 gsap-fade-up">Our
+                Portfolio</span>
+            <h1 class="font-heading text-5xl md:text-7xl font-bold mb-6 gsap-fade-up">Our Brands & Partners</h1>
+            <p class="text-xl text-gray-300 font-light gsap-fade-up">Delivering excellence across multiple culinary
+                verticals.</p>
+        </div>
+    </header>
+
+    <!-- Brands Grid -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Brand 1 -->
+                <div class="group cursor-pointer gsap-fade-up">
+                    <div class="relative h-80 overflow-hidden mb-6 rounded-sm shadow-lg">
+                        <img src="https://static.wixstatic.com/media/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg/v1/fill/w_408,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg"
+                            alt="Weddings"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-8 w-full">
+                            <h3 class="text-white text-2xl font-heading font-bold mb-2">KCS Weddings</h3>
+                            <div class="h-0.5 w-12 bg-gold group-hover:w-full transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">Premium wedding catering services tailored to create
+                        unforgettable memories with exquisite culinary delights.</p>
+                </div>
+
+                <!-- Brand 2 -->
+                <div class="group cursor-pointer gsap-fade-up">
+                    <div class="relative h-80 overflow-hidden mb-6 rounded-sm shadow-lg">
+                        <img src="https://static.wixstatic.com/media/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg/v1/fill/w_1521,h_826,al_c,q_85,usm_0.33_1.00_0.00,enc_avif,quality_auto/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg"
+                            alt="Corporate"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-8 w-full">
+                            <h3 class="text-white text-2xl font-heading font-bold mb-2">KCS Corporate</h3>
+                            <div class="h-0.5 w-12 bg-gold group-hover:w-full transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">High-end corporate catering solutions for meetings,
+                        conferences, and gala dinners.</p>
+                </div>
+
+                <!-- Brand 3 -->
+                <div class="group cursor-pointer gsap-fade-up">
+                    <div class="relative h-80 overflow-hidden mb-6 rounded-sm shadow-lg">
+                        <img src="https://static.wixstatic.com/media/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg/v1/fill/w_548,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg"
+                            alt="Hospitality"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300">
+                        </div>
+                        <div class="absolute bottom-0 left-0 p-8 w-full">
+                            <h3 class="text-white text-2xl font-heading font-bold mb-2">KCS Hospitality</h3>
+                            <div class="h-0.5 w-12 bg-gold group-hover:w-full transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed">Providing top-tier hospitality crews and kitchen management
+                        services for hotels and resorts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-8">
+                <a href="index.html" class="text-3xl font-heading font-bold tracking-tight text-white">
+                    KCS <span class="text-gold">INTERNATIONAL</span>
+                </a>
+            </div>
+
+            <div class="flex justify-center space-x-8 mb-12">
+                <a href="https://www.instagram.com/kcsinternationalcatering" target="_blank"
+                    class="text-gray-400 hover:text-gold transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                </a>
+                <a href="https://wa.me/9820452236" target="_blank"
+                    class="text-gray-400 hover:text-gold transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.999 4.344 4.742-1.677zm12.092-8.206c-.309-.155-1.837-.91-2.122-1.013-.285-.103-.491-.155-.697.155-.206.31-.797 1.013-.976 1.222-.179.21-.359.236-.668.08-.309-.155-1.307-.481-2.489-1.535-.927-.827-1.553-1.85-1.734-2.163-.182-.313-.019-.483.135-.637.139-.139.31-.362.465-.543.155-.181.206-.31.31-.516.103-.207.051-.388-.026-.543-.077-.155-.697-1.682-.954-2.303-.251-.607-.506-.525-.697-.534-.182-.009-.39-.009-.597-.009-.206 0-.541.078-.824.388-.283.31-1.082 1.056-1.082 2.576 0 1.519 1.106 2.988 1.261 3.194.155.207 2.177 3.324 5.275 4.661 2.217.957 2.668.766 3.132.718.464-.048 1.837-.751 2.096-1.475.258-.725.258-1.346.181-1.475-.077-.129-.283-.206-.592-.361z" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="text-gray-500 text-sm">
+                <p class="mb-2">16 /4 Navjeevan Nagar, Hariyali Village, Ganesh Marg Vikhroli East, Mumbai, INDIA –
+                    400083</p>
+                <p class="mb-4">+91 9820252236 | raj.mkt10@gmail.com</p>
+                <p>&copy; 2025 KCS International. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Animations
+        gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+            gsap.to(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+    </script>
+</body>
+
+</html>

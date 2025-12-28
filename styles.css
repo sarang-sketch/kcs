@@ -1,0 +1,423 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@400;500;600&family=Montserrat:wght@600;700&display=swap');
+
+:root {
+    --color-brand-red: #DA0E0E;
+    --color-text-black: #000000;
+    --color-dark-charcoal: #222222;
+    --color-light-grey: #F5F5F5;
+    --color-warm-off-white: #FAF9F7;
+    --color-pure-white: #FFFFFF;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--color-text-black);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Playfair Display', serif;
+    color: var(--color-text-black);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.text-brand-red {
+    color: var(--color-brand-red);
+}
+
+.bg-brand-red {
+    background-color: var(--color-brand-red);
+}
+
+.border-brand-red {
+    border-color: var(--color-brand-red);
+}
+
+.section-title {
+    font-size: 2.75rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.section-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.875rem;
+    color: var(--color-brand-red);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    display: block;
+    font-weight: 600;
+}
+
+.nav-link {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.nav-link:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-brand-red);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+.btn-primary {
+    background-color: var(--color-brand-red);
+    border: 2px solid var(--color-brand-red);
+    color: var(--color-pure-white);
+    padding: 14px 32px;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-size: 0.875rem;
+}
+
+.btn-primary:hover {
+    background-color: #b50c0c;
+    border-color: #b50c0c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(218, 14, 14, 0.3);
+}
+
+.card-shadow {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+}
+
+.hero-overlay {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+}
+
+/* Infinite Carousel/Marquee Styles */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.marquee-track {
+    display: flex;
+    animation: marquee 20s linear infinite;
+    width: calc(300px * 20);
+}
+
+.marquee-item {
+    flex: 0 0 300px;
+    margin-right: 30px;
+    text-align: center;
+}
+
+.dish-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.dish-image:hover {
+    transform: scale(1.05);
+}
+
+.dish-name {
+    margin-top: 12px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--color-text-black);
+    font-size: 1.1rem;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* Services Infinite Carousel */
+.services-marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.services-marquee-track {
+    display: flex;
+    animation: servicesMarquee 25s linear infinite;
+    width: calc(350px * 10);
+}
+
+.service-card {
+    flex: 0 0 350px;
+    height: 280px;
+    margin-right: 20px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.service-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.1);
+}
+
+.service-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+    padding: 30px 20px 20px;
+    transform: translateY(10px);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-overlay {
+    transform: translateY(0);
+}
+
+.service-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.service-overlay p {
+    font-size: 0.9rem;
+    color: #e5e5e5;
+    opacity: 0;
+    transition: opacity 0.3s ease 0.1s;
+}
+
+.service-card:hover .service-overlay p {
+    opacity: 1;
+}
+
+@keyframes servicesMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.services-marquee-container:hover .services-marquee-track {
+    animation-play-state: paused;
+}
+/* Curved/Bent Infinite Scroll */
+.curved-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 50%, #f5f5f5 100%);
+    transform: perspective(1000px) rotateX(5deg);
+    transform-origin: center bottom;
+}
+
+.curved-marquee {
+    transform: perspective(1200px) rotateX(-2deg);
+    transform-origin: center center;
+}
+
+.curved-track {
+    transform-style: preserve-3d;
+}
+
+.curved-track .marquee-item {
+    transform: rotateY(2deg);
+    transition: transform 0.3s ease;
+}
+
+.curved-track .marquee-item:hover {
+    transform: rotateY(0deg) scale(1.05);
+}
+
+.curved-track .marquee-item:nth-child(odd) {
+    transform: rotateY(-1deg) translateZ(10px);
+}
+
+.curved-track .marquee-item:nth-child(even) {
+    transform: rotateY(1deg) translateZ(-5px);
+}
+/* Brands Infinite Carousel */
+.brands-marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.brands-marquee-track {
+    display: flex;
+    animation: brandsMarquee 30s linear infinite;
+    width: calc(320px * 10);
+}
+
+.brand-card {
+    flex: 0 0 320px;
+    height: 250px;
+    margin-right: 25px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.brand-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.brand-card:hover img {
+    transform: scale(1.1);
+}
+
+.brand-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+    padding: 20px;
+}
+
+.brand-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+}
+
+@keyframes brandsMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.brands-marquee-container:hover .brands-marquee-track {
+    animation-play-state: paused;
+}
+
+/* Apply curved effect to brands */
+.brands-marquee-container.curved-marquee .curved-track .brand-card {
+    transform: rotateY(1.5deg);
+    transition: transform 0.3s ease;
+}
+
+.brands-marquee-container.curved-marquee .curved-track .brand-card:hover {
+    transform: rotateY(0deg) scale(1.02);
+}
+
+.brands-marquee-container.curved-marquee .curved-track .brand-card:nth-child(odd) {
+    transform: rotateY(-1deg) translateZ(8px);
+}
+
+.brands-marquee-container.curved-marquee .curved-track .brand-card:nth-child(even) {
+    transform: rotateY(1deg) translateZ(-4px);
+}
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Premium Scroll Animations */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-reveal-image {
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-reveal-image.revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.scroll-reveal-text {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.scroll-reveal-text.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger Animation */
+.scroll-stagger-1 { transition-delay: 0.1s; }
+.scroll-stagger-2 { transition-delay: 0.2s; }
+.scroll-stagger-3 { transition-delay: 0.3s; }
+
+/* Enhanced Button Hover */
+.btn-primary {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 35px rgba(218, 14, 14, 0.4);
+}
+
+/* Navbar Scroll Effect */
+.navbar-scrolled {
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Card Hover Elevation */
+.card-hover {
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}

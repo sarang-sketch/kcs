@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KCS International | Premium Catering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- GSAP for High-End Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#DA0E0E',
+                        'text-black': '#000000',
+                        'dark-charcoal': '#222222',
+                        'light-grey': '#F5F5F5',
+                        'warm-off-white': '#FAF9F7',
+                        'pure-white': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        heading: ['Playfair Display', 'serif'],
+                        ui: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for Video & Smoothness */
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .video-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+        }
+
+        /* Hide elements initially for GSAP to reveal */
+        .gsap-hero-text,
+        .gsap-fade-up,
+        .gsap-nav-item {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+    </style>
+</head>
+
+<body class="bg-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm py-4 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <img src="logo.png" alt="KCS International" class="h-14 w-auto object-contain">
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="nav-link text-brand-red gsap-nav-item">Home</a>
+                <a href="about.html"
+                    class="nav-link text-gray-600 hover:text-brand-red transition-colors gsap-nav-item">About</a>
+                <a href="services.html"
+                    class="nav-link text-gray-600 hover:text-brand-red transition-colors gsap-nav-item">Services</a>
+                <a href="portfolio.html" class="nav-link text-gray-600 hover:text-brand-red transition-colors gsap-nav-item">Portfolio</a>
+                <a href="contact.html"
+                    class="nav-link text-gray-600 hover:text-brand-red transition-colors gsap-nav-item">Contact</a>
+            </div>
+
+            <button class="md:hidden text-black focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <header class="relative h-screen flex items-center justify-center text-center text-white overflow-hidden">
+        <div class="video-container">
+            <video autoplay muted loop playsinline class="video-bg">
+                <source
+                    src="https://video.wixstatic.com/video/11062b_6655a7138a5b4da488c950c2eecefff9/1080p/mp4/file.mp4"
+                    type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 px-6 max-w-5xl mx-auto mt-16">
+            <h2
+                class="gsap-hero-text font-heading text-brand-red text-lg md:text-xl uppercase tracking-[0.2em] mb-4 font-bold scroll-reveal-text">
+                International & Domestic Corporate Catering</h2>
+            <h1
+                class="gsap-hero-text font-heading text-5xl md:text-7xl font-bold mb-8 leading-tight text-white drop-shadow-2xl scroll-reveal-text">
+                Redefining Food & <br>Event Productions
+            </h1>
+            <p
+                class="gsap-hero-text text-lg md:text-xl text-gray-100 mb-10 max-w-3xl mx-auto font-light leading-relaxed scroll-reveal-text">
+                Experience personalized menus and kitchen design solutions tailored just for you. A vibrant fusion of
+                continental and global cuisines.
+            </p>
+            <div class="gsap-hero-text">
+                <a href="services.html"
+                    class="btn-primary border-white text-white hover:bg-white hover:text-black hover:border-white transition-all duration-500">
+                    Explore Our Services
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Welcome / Intro Section -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-5xl text-center">
+            <span class="section-subtitle gsap-fade-up">Welcome to KCS International</span>
+            <h2 class="section-title text-black mb-8 gsap-fade-up">Crafting Unique Culinary Experiences</h2>
+            <div class="w-20 h-1 bg-brand-red mx-auto mb-10 gsap-fade-up"></div>
+            <p class="text-gray-600 text-lg leading-relaxed mb-8 gsap-fade-up">
+                KCS International stands as a leader in the culinary space, redefining food and event productions. We
+                are passionate about crafting unique culinary experiences that reflect your individual tastes, including
+                delicious options that showcase a vibrant fusion of continental and global cuisines.
+            </p>
+            <p class="text-gray-600 text-lg leading-relaxed gsap-fade-up">
+                Our team of chefs, experienced servers, and dedicated professionals is passionate about providing
+                exceptional culinary experiences for any event, including weddings and corporate functions.
+            </p>
+        </div>
+    </section>
+
+    <!-- About / Chef Mission Section -->
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2">
+                    <span class="section-subtitle gsap-fade-up">Who are we...?</span>
+                    <h2 class="section-title mb-6 gsap-fade-up">Our Mission</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg gsap-fade-up">
+                        Khetalaji Catering Services International Food Caterers, mission is to provide exceptional
+                        culinary experiences that celebrate diverse flavors and cultures. We are dedicated to using the
+                        freshest ingredients and innovative techniques to create memorable meals for every occasion.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-lg gsap-fade-up">
+                        Our commitment to quality and customer satisfaction drives us to exceed, ensuring that every
+                        event is a delicious success. We believe in the power of food to bring people together, and we
+                        strive to make every gathering a feast to remember.
+                    </p>
+                    <a href="about.html"
+                        class="btn-primary border-black text-black hover:bg-black hover:text-white transition-all duration-300 gsap-fade-up">
+                        Read Our Full Story
+                    </a>
+                </div>
+                <div class="md:w-1/2 relative gsap-fade-up">
+                    <div class="relative group cursor-pointer overflow-hidden rounded-sm shadow-2xl card-hover scroll-reveal-image">
+                        <img src="kcs_chef_final.png" alt="KCS Chef Mission"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="section-subtitle gsap-fade-up">Our Expertise</span>
+                <h2 class="section-title gsap-fade-up">World of KCS Services</h2>
+            </div>
+
+            <div class="services-marquee-container">
+                <div class="services-marquee-track">
+                    <!-- First set -->
+                    <div class="service-card">
+                        <img src="https://static.wixstatic.com/media/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg/v1/fill/w_408,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg" alt="Weddings">
+                        <div class="service-overlay">
+                            <h3>Weddings</h3>
+                            <p>Unforgettable celebrations</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://static.wixstatic.com/media/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg/v1/fill/w_1521,h_826,al_c,q_85,usm_0.33_1.00_0.00,enc_avif,quality_auto/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg" alt="Corporate">
+                        <div class="service-overlay">
+                            <h3>Corporate</h3>
+                            <p>Premium business catering</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://static.wixstatic.com/media/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg/v1/fill/w_548,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg" alt="Hospitality">
+                        <div class="service-overlay">
+                            <h3>Hospitality</h3>
+                            <p>Global dining experiences</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop" alt="Events">
+                        <div class="service-overlay">
+                            <h3>Events</h3>
+                            <p>Memorable occasions</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=300&fit=crop" alt="Catering">
+                        <div class="service-overlay">
+                            <h3>Catering</h3>
+                            <p>Professional service</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Duplicate set -->
+                    <div class="service-card">
+                        <img src="https://static.wixstatic.com/media/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg/v1/fill/w_408,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg" alt="Weddings">
+                        <div class="service-overlay">
+                            <h3>Weddings</h3>
+                            <p>Unforgettable celebrations</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://static.wixstatic.com/media/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg/v1/fill/w_1521,h_826,al_c,q_85,usm_0.33_1.00_0.00,enc_avif,quality_auto/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg" alt="Corporate">
+                        <div class="service-overlay">
+                            <h3>Corporate</h3>
+                            <p>Premium business catering</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://static.wixstatic.com/media/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg/v1/fill/w_548,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg" alt="Hospitality">
+                        <div class="service-overlay">
+                            <h3>Hospitality</h3>
+                            <p>Global dining experiences</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop" alt="Events">
+                        <div class="service-overlay">
+                            <h3>Events</h3>
+                            <p>Memorable occasions</p>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=300&fit=crop" alt="Catering">
+                        <div class="service-overlay">
+                            <h3>Catering</h3>
+                            <p>Professional service</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Brands Section -->
+    <section class="py-24 bg-gray-50 overflow-hidden relative">
+        <!-- Curved Background -->
+        <div class="curved-bg"></div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <span class="section-subtitle gsap-fade-up">Our Portfolio</span>
+            <h2 class="section-title text-black mb-16 gsap-fade-up">Our Brands & Partners</h2>
+
+            <div class="brands-marquee-container curved-marquee">
+                <div class="brands-marquee-track curved-track">
+                    <!-- First set -->
+                    <div class="brand-card">
+                        <img src="https://static.wixstatic.com/media/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg/v1/fill/w_408,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg" alt="KCS Weddings">
+                        <div class="brand-overlay">
+                            <h3>KCS Weddings</h3>
+                        </div>
+                    </div>
+                    <div class="brand-card">
+                        <img src="https://static.wixstatic.com/media/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg/v1/fill/w_1521,h_826,al_c,q_85,usm_0.33_1.00_0.00,enc_avif,quality_auto/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg" alt="KCS Corporate">
+                        <div class="brand-overlay">
+                            <h3>KCS Corporate</h3>
+                        </div>
+                    </div>
+                    <div class="brand-card">
+                        <img src="https://static.wixstatic.com/media/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg/v1/fill/w_548,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg" alt="KCS Hospitality">
+                        <div class="brand-overlay">
+                            <h3>KCS Hospitality</h3>
+                        </div>
+                    </div>
+                    <div class="brand-card">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&h=250&fit=crop" alt="KCS Events">
+                        <div class="brand-overlay">
+                            <h3>KCS Events</h3>
+                        </div>
+                    </div>
+                    <div class="brand-card">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300&h=250&fit=crop" alt="KCS Catering">
+                        <div class="brand-overlay">
+                            <h3>KCS Catering</h3>
+                        </div>
+                    </div>
+                    
+                    <!-- Duplicate set -->
+                    <div class="brand-card">
+                        <img src="https://static.wixstatic.com/media/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg/v1/fill/w_408,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_c31b5c631e224830a1ff3246b73c3e11~mv2.jpg" alt="KCS Weddings">
+                        <div class="brand-overlay">
+                            <h3>KCS Weddings</h3>
+                        </div>
+                    </div>
+                    <div class="brand-card">
+                        <img src="https://static.wixstatic.com/media/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg/v1/fill/w_1521,h_826,al_c,q_85,usm_0.33_1.00_0.00,enc_avif,quality_auto/11062b_6655a7138a5b4da488c950c2eecefff9f000.jpg" alt="KCS Corporate">
+                        <div class="brand-overlay">
+                            <h3>KCS Corporate</h3>
+                        </div>
+                    </div>
+                    <div class="brand-card">
+                        <img src="https://static.wixstatic.com/media/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg/v1/fill/w_548,h_609,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_cd1095f3c3bd4001b58b174efc57edca~mv2.jpg" alt="KCS Hospitality">
+                        <div class="brand-overlay">
+                            <h3>KCS Hospitality</h3>
+                        </div>
+                    </div>
+                    <div class="brand-card">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&h=250&fit=crop" alt="KCS Events">
+                        <div class="brand-overlay">
+                            <h3>KCS Events</h3>
+                        </div>
+                    </div>
+                    <div class="brand-card">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300&h=250&fit=crop" alt="KCS Catering">
+                        <div class="brand-overlay">
+                            <h3>KCS Catering</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite Food Carousel -->
+    <section class="py-16 bg-white overflow-hidden relative">
+        <!-- Curved Background -->
+        <div class="curved-bg"></div>
+        
+        <div class="text-center mb-12 relative z-10">
+            <span class="section-subtitle gsap-fade-up">Our Culinary Creations</span>
+            <h2 class="section-title gsap-fade-up">Signature Dishes</h2>
+        </div>
+        
+        <div class="relative z-10">
+            <div class="marquee-container curved-marquee">
+                <div class="marquee-track curved-track">
+                    <!-- First set of items -->
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=300&h=200&fit=crop" alt="Margherita Pizza" class="dish-image">
+                        <h4 class="dish-name">Margherita Pizza</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop" alt="Chicken Biryani" class="dish-image">
+                        <h4 class="dish-name">Chicken Biryani</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=300&h=200&fit=crop" alt="Pancakes" class="dish-image">
+                        <h4 class="dish-name">Fluffy Pancakes</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&h=200&fit=crop" alt="Burger" class="dish-image">
+                        <h4 class="dish-name">Gourmet Burger</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03246963d51a?w=300&h=200&fit=crop" alt="Pasta" class="dish-image">
+                        <h4 class="dish-name">Creamy Pasta</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?w=300&h=200&fit=crop" alt="Sushi" class="dish-image">
+                        <h4 class="dish-name">Fresh Sushi</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&h=200&fit=crop" alt="Tacos" class="dish-image">
+                        <h4 class="dish-name">Street Tacos</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=300&h=200&fit=crop" alt="Salad" class="dish-image">
+                        <h4 class="dish-name">Caesar Salad</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300&h=200&fit=crop" alt="Dessert" class="dish-image">
+                        <h4 class="dish-name">Chocolate Cake</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&h=200&fit=crop" alt="Soup" class="dish-image">
+                        <h4 class="dish-name">Tomato Soup</h4>
+                    </div>
+                    
+                    <!-- Duplicate set for seamless loop -->
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=300&h=200&fit=crop" alt="Margherita Pizza" class="dish-image">
+                        <h4 class="dish-name">Margherita Pizza</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop" alt="Chicken Biryani" class="dish-image">
+                        <h4 class="dish-name">Chicken Biryani</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=300&h=200&fit=crop" alt="Pancakes" class="dish-image">
+                        <h4 class="dish-name">Fluffy Pancakes</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&h=200&fit=crop" alt="Burger" class="dish-image">
+                        <h4 class="dish-name">Gourmet Burger</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03246963d51a?w=300&h=200&fit=crop" alt="Pasta" class="dish-image">
+                        <h4 class="dish-name">Creamy Pasta</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?w=300&h=200&fit=crop" alt="Sushi" class="dish-image">
+                        <h4 class="dish-name">Fresh Sushi</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&h=200&fit=crop" alt="Tacos" class="dish-image">
+                        <h4 class="dish-name">Street Tacos</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=300&h=200&fit=crop" alt="Salad" class="dish-image">
+                        <h4 class="dish-name">Caesar Salad</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300&h=200&fit=crop" alt="Dessert" class="dish-image">
+                        <h4 class="dish-name">Chocolate Cake</h4>
+                    </div>
+                    <div class="marquee-item">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&h=200&fit=crop" alt="Soup" class="dish-image">
+                        <h4 class="dish-name">Tomato Soup</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Background Services Section -->
+    <section class="relative py-32 overflow-hidden">
+        <!-- Fixed Video Background -->
+        <div class="absolute inset-0 z-0">
+            <video autoplay muted loop playsinline class="w-full h-full object-cover fixed-video">
+                <source
+                    src="https://video.wixstatic.com/video/11062b_6655a7138a5b4da488c950c2eecefff9/1080p/mp4/file.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-black/70"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-white text-center">
+            <h2 class="section-title text-white mb-16 gsap-fade-up">Our Premium Services</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Service 1 -->
+                <div class="gsap-fade-up">
+                    <div
+                        class="w-20 h-20 mx-auto mb-6 bg-gold/20 rounded-full flex items-center justify-center backdrop-blur-sm border border-gold/30">
+                        <svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold mb-4">Wedding & Corporate Caterings</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Unforgettable celebrations and premium business catering. We handle every detail with expertise,
+                        from executive lunches to grand galas.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="gsap-fade-up">
+                    <div
+                        class="w-20 h-20 mx-auto mb-6 bg-gold/20 rounded-full flex items-center justify-center backdrop-blur-sm border border-gold/30">
+                        <svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold mb-4">Restaurant & Hospitality Crews</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Professional servers and chefs specializing in diverse cuisines. We ensure a memorable culinary
+                        experience for every guest with global flavors.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="gsap-fade-up">
+                    <div
+                        class="w-20 h-20 mx-auto mb-6 bg-gold/20 rounded-full flex items-center justify-center backdrop-blur-sm border border-gold/30">
+                        <svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-heading font-bold mb-4">Kitchen & Food Menu Designs</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        State-of-the-art kitchen equipment solutions and bespoke menu designs. We showcase a vibrant
+                        fusion of continental and global cuisines.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-8">
+                <a href="index.html" class="text-3xl font-heading font-bold tracking-tight text-white">
+                    KCS <span class="text-brand-red">INTERNATIONAL</span>
+                </a>
+            </div>
+
+            <div class="flex justify-center space-x-8 mb-12">
+                <a href="https://www.instagram.com/kcsinternationalcatering" target="_blank"
+                    class="text-gray-400 hover:text-brand-red transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                </a>
+                <a href="https://wa.me/9820452236" target="_blank"
+                    class="text-gray-400 hover:text-brand-red transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.999 4.344 4.742-1.677zm12.092-8.206c-.309-.155-1.837-.91-2.122-1.013-.285-.103-.491-.155-.697.155-.206.31-.797 1.013-.976 1.222-.179.21-.359.236-.668.08-.309-.155-1.307-.481-2.489-1.535-.927-.827-1.553-1.85-1.734-2.163-.182-.313-.019-.483.135-.637.139-.139.31-.362.465-.543.155-.181.206-.31.31-.516.103-.207.051-.388-.026-.543-.077-.155-.697-1.682-.954-2.303-.251-.607-.506-.525-.697-.534-.182-.009-.39-.009-.597-.009-.206 0-.541.078-.824.388-.283.31-1.082 1.056-1.082 2.576 0 1.519 1.106 2.988 1.261 3.194.155.207 2.177 3.324 5.275 4.661 2.217.957 2.668.766 3.132.718.464-.048 1.837-.751 2.096-1.475.258-.725.258-1.346.181-1.475-.077-.129-.283-.206-.592-.361z" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="text-gray-500 text-sm">
+                <p class="mb-2">16 /4 Navjeevan Nagar, Hariyali Village, Ganesh Marg Vikhroli East, Mumbai, INDIA –
+                    400083</p>
+                <p class="mb-4">+91 9820252236 | raj.mkt10@gmail.com</p>
+                <p>&copy; 2025 KCS International. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Animation Scripts -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Smooth Scroll Reveal Animation System
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll reveal elements
+        document.querySelectorAll('.scroll-reveal, .scroll-reveal-image, .scroll-reveal-text').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Hero Animations
+        const tl = gsap.timeline();
+        tl.to(".gsap-hero-text", {
+            y: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.2,
+            ease: "power3.out"
+        })
+        .to(".gsap-nav-item", {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: "power2.out"
+        }, "-=0.5");
+
+        // Enhanced Navbar Scroll Effect
+        let lastScrollY = 0;
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const scrollY = window.scrollY;
+            
+            if (scrollY > 100) {
+                nav.classList.add('navbar-scrolled');
+            } else {
+                nav.classList.remove('navbar-scrolled');
+            }
+            
+            lastScrollY = scrollY;
+        });
+
+        // Premium GSAP Scroll Animations
+        gsap.utils.toArray('.gsap-fade-up').forEach(element => {
+            gsap.fromTo(element, 
+                { y: 60, opacity: 0 },
+                {
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 0,
+                    opacity: 1,
+                    duration: 1.2,
+                    ease: "power3.out"
+                }
+            );
+        });
+
+        // Image Reveal Animations
+        gsap.utils.toArray('img').forEach(img => {
+            gsap.fromTo(img,
+                { y: 80, opacity: 0, scale: 0.95 },
+                {
+                    scrollTrigger: {
+                        trigger: img,
+                        start: "top 90%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 0,
+                    opacity: 1,
+                    scale: 1,
+                    duration: 1.4,
+                    ease: "power3.out"
+                }
+            );
+        });
+    </script>
+
+</body>
+
+</html>
